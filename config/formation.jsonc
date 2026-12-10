@@ -1,0 +1,12 @@
+// config/formation.jsonc
+//
+// NE YAPAR
+//   Sürü hareketinin yumuşaklığını ve 'yerinde' sayılma koşullarını belirler.
+//
+// NASIL YAPAR
+//   Alanlar: yatay ve dikey hız, ivme, dönüş ve eğim hızı sınırları, konum toleransı, onay
+//   bekleme zaman aşımı.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp

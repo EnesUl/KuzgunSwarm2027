@@ -1,0 +1,12 @@
+// config/vision.jsonc
+//
+// NE YAPAR
+//   Kamera ve görüntü işleme ayarları.
+//
+// NASIL YAPAR
+//   Alanlar: çözünürlükler, GStreamer hattı, kamera kalibrasyonu, montaj açısı, kırmızı ve
+//   mavi HSV eşikleri, QR kırpma payı.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp

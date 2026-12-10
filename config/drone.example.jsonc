@@ -1,0 +1,13 @@
+// config/drone.example.jsonc
+//
+// NE YAPAR
+//   Her İHA'da farklı olan tek ayar dosyasının örneği.
+//
+// NASIL YAPAR
+//   Alanlar: drone_id ve PX4 bağlantı adresi (gerçek uçakta serial:///dev/serial0:921600,
+//   SITL'de udpin://0.0.0.0:14540). Her karta drone.jsonc adıyla kopyalanıp düzenlenir.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp
+//     - scripts/run_sitl.sh

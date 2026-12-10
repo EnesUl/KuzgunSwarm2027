@@ -1,0 +1,12 @@
+// config/safety.jsonc
+//
+// NE YAPAR
+//   Güvenlik katmanının kullandığı sınırlar.
+//
+// NASIL YAPAR
+//   Alanlar: İHA'lar arası asgari mesafe, irtifa tabanı (şartname: 10 m) ve tavanı, geofence
+//   köşeleri, komşu kayıp süresi, batarya eşiği.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp

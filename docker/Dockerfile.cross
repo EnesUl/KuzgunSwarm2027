@@ -1,0 +1,15 @@
+# docker/Dockerfile.cross
+#
+# NE YAPAR
+#   Herkesin bilgisayarında aynı olan arm64 derleme ortamı.
+#
+# NASIL YAPAR
+#   Kartlardaki Raspberry Pi OS ile aynı Debian sürümü üzerine aarch64 derleyici, MAVSDK arm64
+#   .deb paketi, OpenCV ve GStreamer geliştirme paketleri kurulur. Kod Zero 2W üzerinde
+#   derlenmez.
+#
+# İLİŞKİLİ DOSYALAR
+#   Kullandığı:
+#     - cmake/aarch64-toolchain.cmake
+#   Onu kullanan:
+#     - scripts/cross_build.sh
