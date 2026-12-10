@@ -1,0 +1,20 @@
+# px4/pixhawk248.params
+#
+# NE YAPAR
+#   Üç uçakta da aynı olacak PX4 parametrelerinin tek kaynağı.
+#
+# NASIL YAPAR
+#   Her satır eklenmeden önce PX4 v1.17 dokümanından doğrulanır. Gerekenler:
+#   - Kumanda kaybında toplam 5 sn sonra Land (NAV_RCL_ACT, COM_RC_LOSS_T, COM_FAIL_ACT_T)
+#   - Offboard modu kumanda kaybından muaf tutulmaz (COM_RCL_EXCEPT)
+#   - YKİ veri bağlantısı kaybında eylem yok (NAV_DLL_ACT)
+#   - Offboard sinyali kesilirse havada bekleme (COM_OF_LOSS_T, COM_OBL_RC_ACT)
+#   - TELEM2 üzerinde onboard MAVLink (MAV_1_CONFIG, MAV_1_MODE, SER_TEL2_BAUD)
+#   Kartın flash'ı 1 MB ise px4_fmu-v2, 2 MB ise px4_fmu-v3 yazılımı yüklenir.
+#
+# İLİŞKİLİ DOSYALAR
+#   Onu kullanan:
+#     - tools/preflight_check.cpp
+#   Haberleştiği:
+#     - onboard/flight/mavsdk_vehicle.cpp
+#     - onboard/safety/failsafe.cpp

@@ -1,0 +1,15 @@
+<!--
+sim/gazebo/competition_field.sdf
+
+NE YAPAR
+  PX4 SITL ile kullanılan Gazebo sahası.
+
+NASIL YAPAR
+  Zemin, sabit noktalarda 1,5 m QR levhaları, rota üzerinde 1 m yarıçaplı kırmızı ve mavi
+  daireler. tools/generate_field rastgele sürümlerini üretir.
+
+İLİŞKİLİ DOSYALAR
+  Onu kullanan:
+    - scripts/run_sitl.sh
+    - tools/generate_field.cpp
+-->

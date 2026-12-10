@@ -1,0 +1,12 @@
+// config/network.jsonc
+//
+// NE YAPAR
+//   İHA'lar, YKİ ve görüntü süreci arasındaki ağ ayarları.
+//
+// NASIL YAPAR
+//   Alanlar: yayın adresi, İHA ve YKİ portları, görüntü sürecinin yerel portları, durum yayın
+//   hızı, olay tekrar sayısı.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp

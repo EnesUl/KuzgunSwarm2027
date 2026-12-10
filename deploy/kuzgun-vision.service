@@ -1,0 +1,14 @@
+# deploy/kuzgun-vision.service
+#
+# NE YAPAR
+#   kuzgun_vision için systemd servisi.
+#
+# NASIL YAPAR
+#   Açılışta başlatır, çökerse yeniden başlatır; uçuş servisinden bağımsızdır.
+#
+# İLİŞKİLİ DOSYALAR
+#   Kullandığı:
+#     - onboard/apps/vision_main.cpp
+#   Onu kullanan:
+#     - deploy/pi_setup.sh
+#     - scripts/deploy.sh

@@ -1,0 +1,15 @@
+# deploy/kuzgun-flight.service
+#
+# NE YAPAR
+#   kuzgun_flight için systemd servisi.
+#
+# NASIL YAPAR
+#   Açılışta başlatır, çökerse yeniden başlatır. Uçak havadayken yeniden başlayan süreç
+#   varsayılan olarak kontrolü geri almaz; PX4 beklemede kalır (ekip sahada karar verecek).
+#
+# İLİŞKİLİ DOSYALAR
+#   Kullandığı:
+#     - onboard/apps/flight_main.cpp
+#   Onu kullanan:
+#     - deploy/pi_setup.sh
+#     - scripts/deploy.sh

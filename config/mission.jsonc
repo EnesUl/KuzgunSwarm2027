@@ -1,0 +1,14 @@
+// config/mission.jsonc
+//
+// NE YAPAR
+//   Görev öncesi bilinen bilgileri tutar.
+//
+// NASIL YAPAR
+//   Alanlar: takım ID, İHA sayısı, ortak referans noktası (origin), home, QR noktaları
+//   (numara, enlem, boylam), kalkış irtifası, başlangıç formasyonu ve aralığı. Yorumlu JSON
+//   olarak okunur.
+//
+// İLİŞKİLİ DOSYALAR
+//   Onu kullanan:
+//     - common/config.cpp
+//     - tools/generate_field.cpp
