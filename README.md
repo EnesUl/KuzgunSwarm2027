@@ -37,10 +37,6 @@ kuzgun_flight  <--- durum ve olay mesajları (UDP yayın) --->  diğer İHA'lar
 - `Dependencies.cmake`: Dış kütüphaneleri bulur
 - `aarch64-toolchain.cmake`: Pi için çapraz derleme ayarı
 
-### `docker/` Çapraz derleme ortamı
-
-- `Dockerfile.cross`: arm64 derleme ortamı
-
 ### `config/` Ayar dosyaları
 
 - `drone.example.jsonc`: İHA'ya özel ayar örneği
@@ -168,28 +164,44 @@ kuzgun_flight  <--- durum ve olay mesajları (UDP yayın) --->  diğer İHA'lar
 - `kuzgun-vision.service`: Görüntü süreci servisi
 - `pi_setup.sh`: Yeni Pi kurulumu
 
-## İş paketi ve klasör eşlemesi
+## İş paketi (WP) ve klasör eşlemesi
 
-| Paket | Klasör veya dosya |
-| --- | --- |
-| WP1 Altyapı ve simülasyon | `cmake/`, `docker/`, `sim/`, `scripts/`, `tools/generate_field.cpp` |
-| WP2 Uçuş arayüzü | `onboard/flight/`, `px4/`, `common/geo.*` |
-| WP3 Haberleşme ve ortak durum | `common/messages.*`, `common/udp_link.*`, `onboard/swarm/` |
-| WP4 Formasyon ve hareket | `onboard/formation/` |
-| WP5 Güvenlik | `onboard/safety/` |
-| WP6 Görev yöneticisi | `onboard/core/`, `onboard/mission/dynamic_swarm.*`, `common/qr_mission.*` |
-| WP7 Algılama | `onboard/vision/` |
-| WP8 Birey çıkarma ve ekleme | `onboard/mission/detach_rejoin.*` |
-| WP9 Yarı otonom | `onboard/mission/semi_auto.*`, `gcs/joystick.*` |
-| WP10 Yer kontrol istasyonu | `gcs/` |
+WP, "work package" yani iş paketi demektir: planın yazılımı böldüğü on parça. Aşağıdaki tablo
+her parçanın kodunun nerede durduğunu gösterir; ekip içinde iş bölmek içindir, kodda karşılığı yoktur.
 
-## Yazmaya başlama sırası
+| Paket | Ne işi | Klasör veya dosya |
+| --- | --- | --- |
+| WP1 Altyapı ve simülasyon | Derleme ve bilgisayarda uçurma | `cmake/`, `sim/`, `scripts/`, `tools/generate_field.cpp` |
+| WP2 Uçuş arayüzü | Pixhawk'a komut verme | `onboard/flight/`, `px4/`, `common/geo.*` |
+| WP3 Haberleşme ve ortak durum | İHA'ların birbiriyle konuşması | `common/messages.*`, `common/udp_link.*`, `onboard/swarm/` |
+| WP4 Formasyon ve hareket | Ok başı, V, çizgi ve dönüşler | `onboard/formation/` |
+| WP5 Güvenlik | Çarpışmama ve sınırlar | `onboard/safety/` |
+| WP6 Görev yöneticisi | Görev 1'in adım adım akışı | `onboard/core/`, `onboard/mission/dynamic_swarm.*`, `common/qr_mission.*` |
+| WP7 Algılama | Kamerayla QR ve renkli alan | `onboard/vision/` |
+| WP8 Birey çıkarma ve ekleme | Bir İHA'nın ayrılıp dönmesi | `onboard/mission/detach_rejoin.*` |
+| WP9 Yarı otonom | Görev 2: joystick ile sürü | `onboard/mission/semi_auto.*`, `gcs/joystick.*` |
+| WP10 Yer kontrol istasyonu | Bilgisayardaki arayüz | `gcs/` |
 
-1. `common/types.hpp`, `common/config.*`, `common/geo.*`
-2. `onboard/flight/` ve `scripts/run_sitl.sh`: simülasyonda 3 İHA kaldırıp indirme
-3. `common/messages.*`, `common/udp_link.*`, `onboard/swarm/`
-4. `onboard/formation/`, `onboard/safety/`
-5. `onboard/mission/semi_auto.*` ve `gcs/` (Görev 2)
-6. `onboard/vision/`, `onboard/mission/` (Görev 1)
+## Kodları yazma sırası
+
+Başlamadan: Ubuntu 24.04 üzerinde PX4 SITL ve MAVSDK kurulu olmalı. Her adımın testi geçmeden
+sonrakine geçilmez. `CMakeLists.txt` dosyaları her adımda gerektiği kadar doldurulur.
+
+| Sıra | Yazılacaklar | Bitti sayılır |
+| --- | --- | --- |
+| 1 | `common/types.hpp`, `onboard/flight/vehicle.hpp`, `mavsdk_vehicle.*`, basit `onboard/apps/flight_main.cpp` | SITL'de tek İHA kalkıp iniyor |
+| 2 | `common/geo.*`, `config.*`, `logger.*`, `config/*.jsonc`, `scripts/run_sitl.sh`, `tests/test_geo.cpp` | 3 İHA ortak koordinatta istenen noktalara gidiyor |
+| 3 | `common/messages.*`, `link.hpp`, `udp_link.*`, `onboard/swarm/swarm_comm.*`, `world_model.*`, `onboard/core/drone_node.*` (ilk hali) | Her İHA diğerlerini görüyor, biri kapanınca fark ediyor |
+| 4 | `onboard/formation/`, `tests/test_formation.cpp` | Ok başı, V ve çizgi uçuluyor |
+| 5 | `onboard/safety/`, `px4/pixhawk248.params`, `tests/test_safety.cpp` | Kesişen rotalarda 3 m'nin altına inmiyorlar |
+| 6 | `onboard/swarm/consensus.*`, `onboard/mission/semi_auto.*`, temel `gcs/` (pencere, komut, telemetri, joystick), `deploy/`, `tools/preflight_check.cpp` | Görev 2 simülasyonda tamam, ilk gerçek İHA denemesi |
+| 7 | `sim/kinematic_vehicle.*`, `sim_link.*`, `swarm_sim.cpp`, `common/qr_mission.*`, `onboard/mission/dynamic_swarm.*` | Sahte QR'larla iki QR'lık rota bitiyor |
+| 8 | `onboard/vision/`, `onboard/apps/vision_main.cpp`, `gcs/qr_panel.*`, `tools/generate_field.cpp` | Kamerayla QR okunup görev uygulanıyor |
+| 9 | `onboard/mission/detach_rejoin.*` | Birey çıkarma ve ekleme çalışıyor |
+| 10 | `gcs/map_view.*`, `gcs/log_replay.*` | Saha provaları kayıttan incelenebiliyor |
+
+Bir istisna: Pi Zero 2W kararı 31 Ocak 2027'de verileceği için `onboard/vision/camera.*`,
+`qr_detector.*`, `color_zone_detector.*` ve `tools/pi_benchmark.cpp` ilk deneme hâliyle Ocak'ta
+(3-5. adımlarla birlikte) yazılır.
 
 CI (GitHub Actions) henüz eklenmedi; kod yazılmaya başlayınca eklenecek.

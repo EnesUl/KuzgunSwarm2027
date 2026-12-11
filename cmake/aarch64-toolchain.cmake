@@ -8,5 +8,4 @@
 #
 # İLİŞKİLİ DOSYALAR
 #   Onu kullanan:
-#     - docker/Dockerfile.cross
 #     - scripts/cross_build.sh
