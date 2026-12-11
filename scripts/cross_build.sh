@@ -4,11 +4,11 @@
 #   Pi için arm64 derleme.
 #
 # NASIL YAPAR
-#   Docker imajı içinde araç zinciri dosyasıyla derler, çıktıyı build-arm64/ altına koyar.
+#   Bilgisayardaki aarch64 derleyicisi ve araç zinciri dosyasıyla derler, çıktıyı build-arm64/
+#   altına koyar.
 #
 # İLİŞKİLİ DOSYALAR
 #   Kullandığı:
-#     - docker/Dockerfile.cross
 #     - cmake/aarch64-toolchain.cmake
 #     - CMakeLists.txt
 #   Onu kullanan:
