@@ -11,43 +11,40 @@
 // İLİŞKİLİ DOSYALAR
 //   Eşi: common/geo.hpp
 
-// common/geo.hpp
-//
-// NE YAPAR
-//   GPS koordinatı ile sürünün ortak yerel çerçevesi arasındaki dönüşümlerin arayüzü.
-//
-// NASIL YAPAR
-//   Durumsuz fonksiyonlar: GPS'ten ortak NED'e ve geri, ortak NED'den bir İHA'nın PX4 yerel
-//   NED'ine, açı normalizasyonu.
-//
-// İLİŞKİLİ DOSYALAR
-//   Eşi: common/geo.cpp
-//   Kullandığı:
-//     - common/types.hpp
-//   Onu kullanan:
-//     - gcs/map_view.cpp
-//     - onboard/core/drone_node.cpp
-//     - onboard/flight/mavsdk_vehicle.cpp
-//     - onboard/mission/detach_rejoin.cpp
-//     - tests/test_geo.cpp
+#include "common/geo.hpp"
 
-#pragma once
-
-#include "common/types.hpp"
+#include <cmath>
 
 namespace kuzgun {
+namespace {
 
-// GPS noktasını origin'e göre ortak NED'e çevirir.
-Vec3 geoToNed(const GeoPoint& origin, const GeoPoint& point);
+constexpr double kEarthRadiusM = 6378137.0;
+constexpr double kDegToRad = 3.14159265358979323846 / 180.0;
 
-// geoToNed'in tersi.
-GeoPoint nedToGeo(const GeoPoint& origin, const Vec3& ned);
+}  // namespace
 
-// local_origin: İHA'nın PX4 yerel sıfır noktasının ortak NED'deki yeri.
-Vec3 commonToLocal(const Vec3& common, const Vec3& local_origin);
-Vec3 localToCommon(const Vec3& local, const Vec3& local_origin);
+Vec3 geoToNed(const GeoPoint& origin, const GeoPoint& point) {
+    const double north = (point.lat_deg - origin.lat_deg) * kDegToRad * kEarthRadiusM;
+    const double east = (point.lon_deg - origin.lon_deg) * kDegToRad * kEarthRadiusM *
+                        std::cos(origin.lat_deg * kDegToRad);
+    return {north, east, origin.alt_m - point.alt_m};
+}
 
-// Açıyı [-180, 180) aralığına getirir.
-double wrapDeg(double deg);
+GeoPoint nedToGeo(const GeoPoint& origin, const Vec3& ned) {
+    const double lat = origin.lat_deg + ned.north / kEarthRadiusM / kDegToRad;
+    const double lon = origin.lon_deg + ned.east /
+                       (kEarthRadiusM * std::cos(origin.lat_deg * kDegToRad)) / kDegToRad;
+    return {lat, lon, origin.alt_m - ned.down};
+}
+
+Vec3 commonToLocal(const Vec3& common, const Vec3& local_origin) { return common - local_origin; }
+
+Vec3 localToCommon(const Vec3& local, const Vec3& local_origin) { return local + local_origin; }
+
+double wrapDeg(double deg) {
+    double wrapped = std::fmod(deg + 180.0, 360.0);
+    if (wrapped < 0.0) wrapped += 360.0;
+    return wrapped - 180.0;
+}
 
 }  // namespace kuzgun
