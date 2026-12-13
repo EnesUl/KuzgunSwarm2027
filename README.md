@@ -184,7 +184,7 @@ her parçanın kodunun nerede durduğunu gösterir; ekip içinde iş bölmek iç
 
 ## Kodları yazma sırası
 
-Başlamadan: Ubuntu 24.04 üzerinde PX4 SITL ve MAVSDK kurulu olmalı. Her adımın testi geçmeden
+Başlamadan: Ubuntu 22.04 üzerinde PX4 SITL ve MAVSDK kurulu olmalı. Her adımın testi geçmeden
 sonrakine geçilmez. `CMakeLists.txt` dosyaları her adımda gerektiği kadar doldurulur.
 
 | Sıra | Yazılacaklar | Bitti sayılır |
