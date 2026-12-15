@@ -22,3 +22,71 @@
 //     - onboard/safety/limits.hpp
 //     - onboard/swarm/world_model.hpp
 //     - onboard/vision/geolocation.hpp
+#pragma once
+
+#include <cmath>
+#include <cstdint>
+
+namespace kuzgun {
+
+using DroneId = std::uint8_t;
+
+struct Vec3 {
+    // its down , if down positive
+    double north{0.0};
+    double east{0.0};
+    double down{0.0};
+
+    Vec3 operator+(const Vec3& o) const {
+        return {north + o.north, east + o.east, down + o.down};
+    }
+
+    Vec3 operator-(const Vec3& o) const {
+        return {north - o.north, east - o.east, down - o.down};
+    }
+
+    Vec3 operator*(double k) const {
+        return {north * k, east * k, down * k};
+    }
+
+    double norm() const {
+        return std::sqrt(north * north + east * east + down * down);
+    }
+};
+
+struct GeoPoint {
+    double lat_deg{0.0};
+    double lon_deg{0.0};
+    double alt_m{0.0}; //deniz seviyesi
+};
+
+struct Attitude {
+    double roll_deg{0.0};
+    double pitch_deg{0.0};
+    double yaw_deg{0.0}; // 0 = kuzey, saat yönü
+};
+
+struct Pose {
+    Vec3 position;
+    Attitude attitude;
+};
+
+enum class FormationType { Arrowhead, V, Line };
+
+enum class MissionPhase {
+    Idle,
+    Takeoff,
+    Rotate,
+    Transit,
+    ReadQr,
+    ExecuteTask,
+    Swap,
+    ReturnHome,
+    Land,
+    Done,
+};
+
+enum class ZoneColor { Red, Blue };
+
+}  // namespace kuzgun
+
