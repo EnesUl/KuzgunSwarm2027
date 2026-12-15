@@ -9,8 +9,6 @@
 //
 // İLİŞKİLİ DOSYALAR
 //   Eşi: onboard/swarm/swarm_comm.hpp
-//   Kullandığı:
-//     - common/config.hpp
 //   Haberleştiği:
 //     - gcs/command_sender.cpp
 //     - gcs/swarm_model.cpp

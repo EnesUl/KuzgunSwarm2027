@@ -10,5 +10,3 @@
 //
 // İLİŞKİLİ DOSYALAR
 //   Eşi: onboard/swarm/world_model.hpp
-//   Kullandığı:
-//     - common/config.hpp
